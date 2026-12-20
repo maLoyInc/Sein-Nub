@@ -1,4 +1,4 @@
--- KebunLab | simulasi lokal. Pasang sebagai LocalScript di StarterPlayerScripts.
+-- Nexora | simulasi lokal. Pasang sebagai LocalScript di StarterPlayerScripts.
 -- Tidak mengirim input, membaca inventaris game, atau menghubungi server.
 local names = {"Kemangi", "Pandan", "Serai"}
 local capacity = 24
@@ -54,7 +54,9 @@ end
 
 local player = game:GetService("Players").LocalPlayer
 local root = player:WaitForChild("PlayerGui")
-local old = root:FindFirstChild("KebunLab")
+local legacy = root:FindFirstChild("KebunLab")
+if legacy then legacy:Destroy() end
+local old = root:FindFirstChild("Nexora")
 if old then old:Destroy() end
 local function make(kind,parent,props)
     local o=Instance.new(kind)
@@ -70,7 +72,7 @@ local function box(parent,x,y,w,h,color,kind)
     make("UICorner",o,{CornerRadius=UDim.new(0,8)})
     return o
 end
-local gui=make("ScreenGui",root,{Name="KebunLab",ResetOnSpawn=false})
+local gui=make("ScreenGui",root,{Name="Nexora",ResetOnSpawn=false})
 gui.DisplayOrder=80
 gui.IgnoreGuiInset=true
 local base=box(gui,0,0,1100,704,rgb(23,29,28))
@@ -122,7 +124,7 @@ local function tr(a,b) return lang==1 and a or b end
 local function title(i) return menu[i][lang+1] end
 local started=os.clock()
 local refresh,show
-local reopen=btn(gui,16,80,128,42,"KebunLab  ↗",function() base.Visible=true end,true)
+local reopen=btn(gui,16,80,128,42,"Nexora  ↗",function() base.Visible=true end,true)
 reopen.Visible=false
 reopen.Activated:Connect(function() reopen.Visible=false end)
 local function nav(p,i,x,y,w,h)
@@ -263,7 +265,7 @@ show=function(i)
     if screen then screen:Destroy() end
     screen=box(base,0,0,1100,704,base.BackgroundColor3)
     local side=box(screen,0,0,252,704,dark)
-    txt(side,18,12,220,50,"🌿  KebunLab",23,mint,true)
+    txt(side,18,12,220,50,"🌿  Nexora",23,mint,true)
     local y=72
     for n=1,14 do
         if groups[n] then
